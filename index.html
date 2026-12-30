@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivang Sharma</title>
+<meta name="claude:search" content="Personal portfolio website of Shivang Sharma, an embedded and modem software engineer. It presents experience, projects, skills and education, with an interactive diagram of a 5G NR resource block. Clean engineering style with light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: intro beside an interactive NR resource block, then ruled rows with a label column. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d5dbe6;
+  --accent:#2446d8; --pdcch:#e0850b; --dmrs:#0f9d8a; --pdsch:#b9c6f5;
+  --display:"Archivo",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1220; --surface:#151c2e; --ink:#e8ecf6; --muted:#9aa5c0; --line:#2a334a;
+  --accent:#8ba2ff; --pdcch:#f2a63b; --dmrs:#35c7b2; --pdsch:#34427a; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1220; --surface:#151c2e; --ink:#e8ecf6; --muted:#9aa5c0; --line:#2a334a;
+  --accent:#8ba2ff; --pdcch:#f2a63b; --dmrs:#35c7b2; --pdsch:#34427a; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+header b{font-family:var(--display);font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding-top:64px;padding-bottom:72px;align-items:center}
+h1{font-size:clamp(44px,7vw,76px);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1}
+.role{font:500 21px/1.4 var(--body);margin-top:20px}
+.lede{color:var(--muted);margin-top:14px;max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--bg)}
+figure{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;min-width:0}
+figcaption{font:500 13px/1.4 var(--mono);color:var(--muted);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px}
+.re{aspect-ratio:1;border-radius:2px;background:var(--pdsch);transition:opacity .15s}
+.re.pdcch{background:var(--pdcch)} .re.dmrs{background:var(--dmrs)}
+.grid[data-show] .re{opacity:.18}
+.grid[data-show="pdcch"] .pdcch,.grid[data-show="dmrs"] .dmrs,.grid[data-show="pdsch"] .pdsch{opacity:1}
+.axis{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--muted);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend button{display:flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer}
+.legend button[aria-pressed="true"]{border-color:var(--ink)}
+.legend i{width:11px;height:11px;border-radius:2px}
+#note{font-size:14px;color:var(--muted);margin-top:12px;min-height:4.8em}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+h2{font-size:22px;font-weight:700}
+.job+.job{margin-top:40px}
+h3{font-size:19px;font-weight:700}
+.meta{font:400 13px/1.6 var(--mono);color:var(--muted);margin:6px 0 10px}
+ul{padding-left:18px;max-width:68ch}
+li+li{margin-top:6px}
+li::marker{color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.projects article{border-top:2px solid var(--ink);padding-top:14px}
+.projects p{font-size:15px;color:var(--muted);margin-top:8px}
+dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px 24px}
+dt{font-weight:600}
+dd{color:var(--muted)}
+.email{font:500 clamp(18px,3.5vw,26px) var(--mono);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--muted)}
+@media (max-width:800px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom:48px}
+  section{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:40px;padding-bottom:40px}
+}
+@media (max-width:560px){
+  .projects,dl{grid-template-columns:minmax(0,1fr)}
+  dl{gap:4px} dd{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <b>Shivang Sharma</b>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Shivang<br>Sharma</h1>
+    <p class="role">Embedded and modem software engineer</p>
+    <p class="lede">I find the root cause of timing-sensitive bugs in 5G NR physical layer and protocol stack software. Over eight years I have also shipped Bluetooth, set-top box and audio product firmware. Based in Centennial, Colorado.</p>
+    <div class="actions">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/shivang-sharma/" target="_blank" rel="noopener">LinkedIn profile</a>
+    </div>
+  </div>
+  <figure>
+    <figcaption>5G NR: one resource block over one slot (example layout)</figcaption>
+    <div class="grid" id="grid" role="img" aria-label="Grid of 14 OFDM symbols by 12 subcarriers showing PDCCH, DMRS and PDSCH positions"></div>
+    <div class="axis"><span>symbol 0</span><span>time →</span><span>symbol 13</span></div>
+    <div class="legend">
+      <button type="button" data-ch="pdcch" aria-pressed="false"><i style="background:var(--pdcch)"></i>PDCCH</button>
+      <button type="button" data-ch="dmrs" aria-pressed="false"><i style="background:var(--dmrs)"></i>DMRS</button>
+      <button type="button" data-ch="pdsch" aria-pressed="false"><i style="background:var(--pdsch)"></i>PDSCH</button>
+    </div>
+    <p id="note" aria-live="polite">This is the layer I debug. Select a channel to see what it carries.</p>
+  </figure>
+</div>
+
+<section class="wrap" id="experience">
+  <h2>Experience</h2>
+  <div>
+    <div class="job">
+      <h3>Senior Engineer, Modem Software</h3>
+      <p class="meta">Qualcomm Technologies · Boulder, CO · Nov 2022 – Dec 2026</p>
+      <ul>
+        <li>Root-caused real-time firmware defects in 5G NR L1/PHY and protocol stack software (RRC, ML1).</li>
+        <li>Correlated QXDM traces with hardware and network behavior to isolate PDCCH/DCI, system information and PDSCH failures.</li>
+        <li>Triaged field and lab failures from first trace to fix validation, across firmware, protocol, search and RF teams.</li>
+        <li>Defined logging and debug hooks that shortened debug cycles for timing-sensitive defects.</li>
+        <li>Built a Claude skill that runs BLER and SNR analysis directly from modem logs, used to benefit the whole team.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Engineer II, Embedded Software</h3>
+      <p class="meta">DISH Network · Apr 2021 – Nov 2022</p>
+      <ul>
+        <li>Led first bring-up of a new vendor's Bluetooth controller on the Linux set-top box, connecting it to the BlueZ host stack and debugging with btmon and HCI snoop logs.</li>
+        <li>Traced intermittent empty Bluetooth scans to an RF impedance issue and worked with the RF team on the board revision that resolved it.</li>
+        <li>Worked with the chip vendor on a patch for an inactive AVRCP profile.</li>
+        <li>Built and fixed streaming app features on legacy set-top box hardware.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Engineer I, Embedded Software</h3>
+      <p class="meta">Cardinal Peak · Oct 2018 – Apr 2021</p>
+      <ul>
+        <li>Developed and shipped fixes for Bose headphones and portable speakers.</li>
+        <li>Debugged system-level issues across firmware and hardware boundaries.</li>
+        <li>Wrote automated Python tests, including Bose AR functionality tests.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article><h3>Preemptive RTOS</h3><p>A bare-metal RTOS written from scratch for ARM Cortex-M4F, with priority scheduling and an interactive shell.</p></article>
+    <article><h3>Linux kernel module</h3><p>Built a minimal Linux 6.12 kernel with BusyBox, booted it in QEMU and wrote a loadable character device driver.</p></article>
+    <article><h3>Zigbee sensor network</h3><p>IoT nodes that make local decisions from time and weather services over a custom Zigbee RF protocol.</p></article>
+    <article><h3>LCR meter</h3><p>Designed the analog front end and the firmware that measures capacitance, resistance and inductance with timer capture.</p></article>
+  </div>
+</section>
+
+<section class="wrap" id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <dt>Languages</dt><dd>C, C++, Python, Bash, Make</dd>
+    <dt>Cellular</dt><dd>5G NR and LTE, L1/PHY, RRC, ML1, carrier aggregation, MIMO, multi-SIM, 3GPP spec validation</dd>
+    <dt>Wireless</dt><dd>Bluetooth (BlueZ on Linux), Zigbee (802.15.4), coexistence and interoperability</dd>
+    <dt>Embedded</dt><dd>Embedded Linux, RTOS, interrupts and timers, board bring-up, UART, SPI, I2C</dd>
+    <dt>Tools</dt><dd>QXDM, btmon and HCI snoop, Git, Perforce, VS Code, Source Insight, Claude Code, GitHub Copilot</dd>
+    <dt>Spoken</dt><dd>English, Hindi</dd>
+  </dl>
+</section>
+
+<section class="wrap" id="education">
+  <h2>Education</h2>
+  <div>
+    <div class="job"><h3>M.S. in Electrical Engineering</h3><p class="meta">University of Texas at Arlington · 2018 · GPA 3.8</p></div>
+    <div class="job"><h3>B.E. in Electronics and Communication Engineering</h3><p class="meta">Panjab University, Chandigarh · 2014</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <h2>Contact</h2>
+  <div>
+    <p>Email me about embedded, firmware or wireless engineering work.</p>
+    <p class="email"><a href="mailto:shivangs11@gmail.com">shivangs11@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">© 2026 Shivang Sharma</footer>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid'),note=document.getElementById('note'),start=note.textContent;
+  // rows = subcarriers, columns = OFDM symbols
+  for(var k=11;k>=0;k--)for(var l=0;l<14;l++){
+    var t='pdsch';
+    if(l<2)t=(k%4===1)?'dmrs':'pdcch';
+    else if((l===2||l===11)&&k%2===0)t='dmrs';
+    var d=document.createElement('div');d.className='re '+t;grid.appendChild(d);
+  }
+  var text={
+    pdcch:'PDCCH carries downlink control information (DCI), which tells the phone where its data is. Miss it and the data is lost.',
+    dmrs:'DMRS are known reference signals the receiver uses to estimate the radio channel before decoding.',
+    pdsch:'PDSCH is the shared channel carrying user data and system information.'
+  };
+  var buttons=document.querySelectorAll('.legend button');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      buttons.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed',String(on));
+      if(on){grid.dataset.show=b.dataset.ch;note.textContent=text[b.dataset.ch]}
+      else{delete grid.dataset.show;note.textContent=start}
+    });
+  });
+})();
+</script>
+</body>
+</html>
